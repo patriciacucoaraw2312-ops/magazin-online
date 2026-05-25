@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nest Mart & Grocery</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-top">
+      <div class="logo">
+        <a href="index.html"><img src="https://upload.wikimedia.org/wikipedia/en/0/0f/FC_Zimbru_Chisinau_Logo.png"
+            alt="Zimbru :D"></a>
+      </div>
+      <div class="search-bar">
+        <form action="#" id="search-form">
+          <select name="category" id="search-category">
+            <option value="all">All Categories</option>
+          </select>
+          <input type="text" placeholder="Search for items..." id="search-input">
+          <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+      <div class="header-actions">
+        <div class="action-item location-item">
+          <i class="fas fa-map-marker-alt"></i> Your Location <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="action-item compare-item"> <a href="#"><i class="fas fa-sync-alt"></i> Compare</a> </div>
+        <div class="action-item wishlist-item">
+          <a href="wishlist.html">
+            <i class="fas fa-heart"></i> Wishlist
+            <span class="count" id="wishlist-count">0</span>
+          </a>
+        </div>
+        <div class="action-item cart-item">
+          <a href="cart.html">
+            <i class="fas fa-shopping-cart"></i> Cart
+            <span class="count" id="cart-count">0</span>
+          </a>
+        </div>
+        <div class="action-item account-item"> <a href="#"><i class="fas fa-user"></i> Account</a> </div>
+        <button id="theme-toggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+      </div>
+    </div>
+    <nav class="main-nav container">
+      <button class="browse-categories-btn"><i class="fas fa-th-large"></i> Browse All Categories <i
+          class="fas fa-chevron-down"></i></button>
+      <ul>
+        <li><a href="#"><i class="fas fa-tag"></i> Deals</a></li>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Shop <i class="fas fa-chevron-down"></i></a></li>
+        <li><a href="#">Vendors <i class="fas fa-chevron-down"></i></a></li>
+        <li><a href="#">Mega menu <i class="fas fa-chevron-down"></i></a></li>
+        <li><a href="#">Blog <i class="fas fa-chevron-down"></i></a></li>
+        <li><a href="#">Pages <i class="fas fa-chevron-down"></i></a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <div class="support-center">
+        <i class="fas fa-headset"></i> 1900 - 888 <br> <span>24/7 Support Center</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="#">Shop</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Electronics</li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="shop-content container">
+      <aside class="sidebar">
+        <div class="widget categories-widget">
+          <h3 class="widget-title">Category</h3>
+          <ul id="category-filter-list">
+
+          </ul>
+        </div>
+
+        <div class="widget filter-widget" id="filter-form">
+          <h3 class="widget-title">Fill by price</h3>
+          <div class="price-slider">
+            <label for="price-min" class="sr-only">Minimum Price</label>
+            <input type="range" id="price-min" name="price-min" min="0" max="100" value="0">
+            <label for="price-max" class="sr-only">Maximum Price</label>
+            <input type="range" id="price-max" name="price-max" min="0" max="100" value="100">
+            <p>Price: $<span id="price-min-value">0</span> - $<span id="price-max-value">100</span></p>
+          </div>
+
+          <h4 class="filter-subtitle">Color</h4>
+          <ul class="filter-list" id="color-filter-list">
+            <!-- Color options by JavaScript -->
+
+          </ul>
+          <h4 class="filter-subtitle">Item Condition</h4>
+          <ul class="filter-list">
+            <li><input type="checkbox" id="condition-new" value="new" name="condition"> <label
+                for="condition-new">New</label></li>
+            <li><input type="checkbox" id="condition-refurbished" value="refurbished" name="condition"> <label
+                for="condition-refurbished">Refurbished</label></li>
+            <li><input type="checkbox" id="condition-used" value="used" name="condition"> <label
+                for="condition-used">Used</label></li>
+          </ul>
+          <button class="btn btn-primary filter-btn" id="apply-filters-btn">Filter</button>
+        </div>
+
+        <div class="widget new-products-widget">
+          <h3 class="widget-title">New products</h3>
+          <ul id="new-products-list">
+            <li> <a href="#"> <img
+                  src="https://www.fuseaudio.com.au/cdn/shop/files/Fuse_Neon_Tunes_Bluetooth_Headphones_Folded_600x600.png?v=1727835309">
+                <div class="product-info">
+                  <h4>Neon headphones</h4> <span>$99.50</span>
+                </div>
+              </a> </li>
+            <li> <a href="#"> <img
+                  src="https://static.vecteezy.com/system/resources/thumbnails/004/692/101/small_2x/glowing-neon-line-computer-monitor-screen-icon-isolated-on-brick-wall-background-electronic-device-front-view-colorful-outline-concept-vector.jpg">
+                <div class="product-info">
+                  <h4>Neon Leds Apple Icon</h4> <span>$89.50</span>
+                </div>
+              </a> </li>
+            <li> <a href="#"> <img src="https://m.media-amazon.com/images/I/71npvyrD+YS.jpg">
+                <div class="product-info">
+                  <h4>Neon Controller</h4> <span>$25</span>
+                </div>
+              </a> </li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="product-grid-area">
+        <div class="shop-controls">
+          <p>We found <strong id="product-count">0</strong> items for you!</p>
+          <div>
+            <label for="show-count">Show:</label>
+            <select id="show-count">
+              <option value="12">12</option>
+              <option value="24">24</option>
+              <option value="36">36</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+            <label for="sort-by">Sort by:</label>
+            <select id="sort-by">
+              <option value="featured" selected>Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="rating_desc">Avg. Rating</option>
+              <option value="name_asc">Name: A-Z</option>
+              <option value="name_desc">Name: Z-A</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+        </div>
+
+        <div class="pagination" id="pagination-controls">
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="product-detail-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-product-name">
+    <div class="modal-content">
+      <button class="close-modal-btn" aria-label="Close modal">&times;</button>
+      <div class="modal-body">
+        <div class="modal-product-image">
+          <img src="" alt="" id="modal-product-image">
+        </div>
+        <div class="modal-product-info">
+          <h2 id="modal-product-name">Product Name</h2>
+          <div class="product-rating" id="modal-product-rating"></div>
+          <p>Vendor: <span id="modal-product-vendor">Vendor</span></p>
+          <p>Category: <span id="modal-product-category">Category</span></p>
+          <p class="price">
+            <span class="current-price" id="modal-product-price">$0.00</span>
+            <span class="original-price" id="modal-product-original-price">$0.00</span>
+          </p>
+          <p>Stock: <span id="modal-product-stock"></span></p>
+          <p id="modal-product-description">Product description goes here...</p>
+          <div class="modal-actions">
+            <label for="modal-quantity" class="sr-only">Quantity</label>
+            <input type="number" value="1" min="1" id="modal-quantity">
+            <button class="btn btn-primary add-to-cart-modal-btn" data-product-id="">Add to Cart</button>
+            <button class="btn btn-secondary add-to-wishlist-modal-btn" data-product-id=""
+              aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+          </div>
+          <hr>
+          <div class="modal-reviews">
+            <h3>Reviews (<span id="modal-review-count">0</span>)</h3>
+            <div id="modal-review-list"></div>
+            <h4>Add Your Review</h4>
+            <form id="review-form">
+              <div class="rating-input">
+                <label>Your rating:</label>
+                <div class="stars" id="modal-star-rating">
+                  <i class="far fa-star" data-value="1"></i>
+                  <i class="far fa-star" data-value="2"></i>
+                  <i class="far fa-star" data-value="3"></i>
+                  <i class="far fa-star" data-value="4"></i>
+                  <i class="far fa-star" data-value="5"></i>
+                </div>
+                <input type="hidden" name="rating-value" id="modal-rating-value" value="0">
+              </div>
+              <textarea name="review-text" id="modal-review-text" placeholder="Write your review..." required
+                rows="4"></textarea>
+              <input type="hidden" id="modal-review-product-id" value="">
+              <button type="submit" class="btn btn-primary">Submit Review</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/cart.js"></script>
+  <script src="js/wishlist.js"></script>
+  <script src="js/reviews.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/product-details.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
